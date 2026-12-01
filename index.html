@@ -424,6 +424,8 @@ html{-webkit-hyphens:manual;hyphens:manual}
 #cards div[style*='border:1px dashed rgba(217,180,90']>div:first-child{font-size:9px!important;letter-spacing:.12em!important}
 #cards div[style*='border:1px dashed rgba(217,180,90']>div:last-child{font-size:14px!important}
 #deadline div[style*='justify-content:center;gap:clamp']>div:nth-child(4){display:none}
+#deadline .navy{padding:30px 14px!important}
+#deadline div[style*='justify-content:center;gap:clamp']{flex-wrap:nowrap!important;gap:10px!important}
 .ast{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
 .ast>div{padding:14px 6px!important}
 .ast b{font-size:22px!important;white-space:nowrap}
@@ -431,6 +433,22 @@ html{-webkit-hyphens:manual;hyphens:manual}
 #cards div[style*='perspective:1400px']{gap:8px!important}
 #cards div[style*='perspective:1400px']>div{zoom:.72}
 }
+@media (max-width:640px){
+.tube-on #app section:first-of-type div[style*='perspective:2600px']{box-shadow:none!important;margin-top:34px!important}
+.tube-on #app section:first-of-type div[style*='perspective:2600px']::before,.tube-on #app section:first-of-type div[style*='perspective:2600px']::after{content:'';position:absolute;left:-12px;right:-12px;height:26px;border-radius:13px;z-index:5;pointer-events:none;background:linear-gradient(180deg,#5A3A1A 0%,#B98A44 22%,#F3D891 42%,#9A6A2E 68%,#3B2612 100%);box-shadow:0 8px 18px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,241,196,.25)}
+.tube-on #app section:first-of-type div[style*='perspective:2600px']::before{top:-13px}
+.tube-on #app section:first-of-type div[style*='perspective:2600px']::after{top:-13px;transition:top 1.6s cubic-bezier(.55,.05,.25,1)}
+.tube-on.tube-open #app section:first-of-type div[style*='perspective:2600px']::after{top:calc(100% - 13px)}
+.tube-on:not(.tube-open) #app section:first-of-type div[style*='perspective:2600px']{animation:tubeWiggle 2.2s ease-in-out infinite}
+.tube-on #app section:first-of-type .hpaper{animation:none!important;clip-path:inset(0 0 100% 0);transition:clip-path 1.6s cubic-bezier(.55,.05,.25,1);box-shadow:0 30px 60px rgba(0,0,0,.5);border-radius:0!important}
+.tube-on.tube-open #app section:first-of-type .hpaper{clip-path:inset(0 0 0 0)}
+.tube-done #app section:first-of-type .hpaper{clip-path:none!important;transition:none!important}
+.tube-done #app section:first-of-type div[style*='perspective:2600px']::after{top:calc(100% - 13px)!important;transition:none!important}
+.tube-on:not(.tube-open) #app section:first-of-type{cursor:pointer}
+.tube-on:not(.tube-open) #app section:first-of-type::after{content:'коснитесь свитка ✦';position:absolute;left:0;right:0;top:150px;text-align:center;font:400 26px/1 'Caveat',cursive;color:#F3D891;text-shadow:0 0 14px rgba(243,216,145,.5);animation:hintPulse 1.6s ease-in-out infinite;pointer-events:none}
+}
+@keyframes tubeWiggle{0%,55%,100%{transform:rotate(0)}62%{transform:rotate(-3deg) translateX(-3px)}69%{transform:rotate(3deg) translateX(3px)}76%{transform:rotate(-2deg)}83%{transform:rotate(1.5deg)}90%{transform:rotate(-.6deg)}}
+@keyframes hintPulse{0%,100%{opacity:.5}50%{opacity:1}}
 .hsk{display:none}
 @media (max-width:760px){.hsk{display:block;float:right;width:46%;max-width:210px;margin:2px 0 8px 14px;shape-outside:margin-box}}
 #chapters .crow{flex-wrap:nowrap!important}
@@ -441,6 +459,9 @@ html{-webkit-hyphens:manual;hyphens:manual}
 #book .bkwrap.nar{overflow:hidden!important;padding:10px 0 0!important;margin-top:28px!important}
 #book .bkwrap.nar .bk{min-width:0!important;max-width:none!important;width:980px!important;margin:0!important;transform-origin:0 0;transition:transform .9s cubic-bezier(.6,.05,.3,1)}
 </style>
+<script>
+(function(){try{if(!window.matchMedia||!matchMedia('(max-width:640px)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches)return;var d=document.documentElement,opened=false;d.classList.add('tube-on');function open(){if(opened)return;opened=true;d.classList.add('tube-open');setTimeout(function(){d.classList.add('tube-done')},1800)}function skip(){opened=true;d.classList.add('tube-open','tube-done')}function hit(e){var s=document.querySelector('#app section');if(s&&s.contains(e.target))open()}document.addEventListener('click',hit,true);document.addEventListener('touchstart',hit,{passive:true,capture:true});setTimeout(open,2600);setTimeout(skip,5000);if(navigator.getBattery)navigator.getBattery().then(function(b){if(b.level<0.2&&!b.charging)skip()}).catch(function(){})}catch(e){document.documentElement.classList.add('tube-done')}})();
+</script>
 <script>
 (function(){if(window.matchMedia&&matchMedia('(pointer:fine)').matches)return;function init(){if(document.querySelector('.gdust'))return;var cv=document.createElement('canvas');cv.className='gdust';cv.setAttribute('aria-hidden','true');document.body.appendChild(cv);var cx=cv.getContext('2d'),dpr=Math.min(2,window.devicePixelRatio||1);function fit(){cv.width=innerWidth*dpr;cv.height=innerHeight*dpr;cv.style.width=innerWidth+'px';cv.style.height=innerHeight+'px';cx.setTransform(dpr,0,0,dpr,0,0)}fit();addEventListener('resize',fit);var P=[],C=['#FFF1C4','#F3D891','#E2BE68','#FFFFFF'],run=false;function loop(){cx.clearRect(0,0,innerWidth,innerHeight);for(var i=P.length-1;i>=0;i--){var p=P[i];p.x+=p.vx;p.y+=p.vy;p.vy+=0.04;p.vx*=0.98;p.l--;if(p.l<=0){P.splice(i,1);continue}var a=p.l/p.m;cx.globalAlpha=a;cx.fillStyle=p.c;cx.shadowColor='#F3D891';cx.shadowBlur=8;cx.beginPath();cx.arc(p.x,p.y,p.r*(0.4+a*0.6),0,6.283);cx.fill()}cx.globalAlpha=1;if(P.length)requestAnimationFrame(loop);else run=false}function burst(x,y,n){for(var k=0;k<n;k++){var m=30+Math.random()*30;P.push({x:x+(Math.random()-.5)*10,y:y+(Math.random()-.5)*10,vx:(Math.random()-.5)*2.4,vy:-Math.random()*2-.3,r:.9+Math.random()*2,l:m,m:m,c:C[Math.floor(Math.random()*C.length)]})}if(P.length>300)P.splice(0,P.length-300);if(!run){run=true;requestAnimationFrame(loop)}}addEventListener('touchstart',function(e){for(var i=0;i<e.touches.length;i++)burst(e.touches[i].clientX,e.touches[i].clientY,14)},{passive:true});addEventListener('touchmove',function(e){var t=e.touches[0];if(t)burst(t.clientX,t.clientY,3)},{passive:true});addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse')burst(e.clientX,e.clientY,10)},{passive:true})}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();
 </script>
