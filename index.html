@@ -476,6 +476,24 @@ html{-webkit-hyphens:manual;hyphens:manual}
 #book .bkwrap.nar{overflow:hidden!important;padding:10px 0 0!important;margin-top:28px!important}
 #book .bkwrap.nar .bk{min-width:0!important;max-width:none!important;width:980px!important;margin:0!important;transform-origin:0 0;transition:transform .9s cubic-bezier(.6,.05,.3,1)}
 </style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BPBQE24YJD"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-BPBQE24YJD');
+(function(){var sent={};function ev(n,p,once){if(once&&sent[n])return;sent[n]=1;try{gtag('event',n,p||{});}catch(e){}}
+document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a,button,summary'):null;if(!a)return;var t=(a.innerText||'').replace(/\s+/g,' ').trim().slice(0,60),h=a.getAttribute('href')||'';
+if(a.closest('#cards')&&a.classList.contains('card'))ev('test_start',{},true);
+if(a.closest('#chapters')||/Синтез ·|Реакция ·|Кристалл ·|Купить программу|Выбрать «|Подать заявку|Выбрать свой сертификат/.test(t))ev('tariff_click',{label:t});
+if(/t\.me\/eva_artim/.test(h))ev('contact_assistant',{label:t});
+if(a.closest('#gift')&&/Подарить/.test(t))ev('gift_click',{label:t});
+if(a.closest('#book')&&/Перевернуть|Назад/.test(t))ev('book_page_turn',{label:t});
+if(a.closest('#faq')&&a.tagName==='SUMMARY')ev('faq_open',{label:t});
+},true);
+setInterval(function(){var c=document.getElementById('cards');if(c&&!sent.test_complete&&/ВАШ ГЕРОЙ/.test(c.innerText)){var n=c.querySelector('[style*="font-size:54px"]');ev('test_complete',{hero:n?n.innerText.trim():''},true);}
+var b=document.getElementById('book');if(b&&!sent.book_finished&&/Конец сказки|Эпилог/.test(b.innerText))ev('book_finished',{},true);},1500);
+function watch(){if(!('IntersectionObserver' in window))return;var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){ev('view_'+x.target.id,{},true);io.unobserve(x.target);}});},{threshold:0.35});['program','chapters','book','reviews','cards','gift','faq'].forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(watch,1500);});else setTimeout(watch,1500);
+})();
+</script>
 <script>
 (function(){if(!window.matchMedia||!matchMedia('(max-width:640px)').matches||!('IntersectionObserver' in window))return;var done=false;function go(n){var r=document.querySelector('#chapters .crow');if(!r){if(n<20)setTimeout(function(){go(n+1)},500);return}if(r.scrollWidth<=r.clientWidth+4)return;var io=new IntersectionObserver(function(es){if(done||!es[0].isIntersecting)return;done=true;io.disconnect();var x=r.scrollLeft;setTimeout(function(){r.scrollTo({left:x+80,behavior:'smooth'});setTimeout(function(){r.scrollTo({left:x,behavior:'smooth'})},700)},500)},{threshold:0.5});io.observe(r)}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){go(0)});else go(0)})();
 </script>
